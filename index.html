@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -25,7 +25,8 @@
       --ink-muted: #614448;
       --border-light: rgba(179, 27, 44, 0.18);
 
-      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Great Vibes", cursive;
+      --font-display: "Lora", Georgia, serif;
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -194,7 +195,11 @@
     }
 
     .hero-title em {
-      font-style: italic;
+      font-family: var(--font-script);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 1.22em;
+      letter-spacing: 0.02em;
       color: var(--crimson);
     }
 
@@ -363,8 +368,12 @@
     }
 
     .modal-title span {
+      font-family: var(--font-script);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 1.28em;
+      letter-spacing: 0.02em;
       color: var(--crimson);
-      font-style: italic;
     }
 
     .letter-box {
@@ -387,10 +396,11 @@
 
     .letter-signoff {
       margin-top: 0.85rem;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-family: var(--font-script);
+      font-style: normal;
+      font-size: 2.35rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
       color: var(--crimson);
     }
 
@@ -542,7 +552,7 @@
           <p class="letter-line">Hey baby, I'd write a whole book on how much i love you.</p>
           <p class="letter-line">I'd write a book on how much it pained.</p>
           <p class="letter-line">I'd write a book on how much i wished to spend every minute with you.</p>
-          <p class="letter-line">But this is'nt the time.</p>
+          <p class="letter-line">But this isn't the time.</p>
           <p class="letter-line">This Christmas, I want to invite you and introduce you to my family.</p>
           <p class="letter-line">I'd love to spend it with you.</p>
           <p class="letter-signoff">Love!</p>
@@ -561,7 +571,6 @@
 
         <div class="modal-actions">
           <button id="accept-invite-btn" class="modal-btn modal-btn--primary" type="button">Accept Invite</button>
-          <button id="close-modal-btn" class="modal-btn modal-btn--secondary" type="button">Close</button>
         </div>
       </div>
 
@@ -606,7 +615,6 @@
       const openBtn = document.getElementById("open-invite-btn");
       const modal = document.getElementById("invite-modal");
       const closeIconBtn = document.getElementById("close-icon-btn");
-      const closeBtn = document.getElementById("close-modal-btn");
       const doneCloseBtn = document.getElementById("done-close-btn");
       const acceptBtn = document.getElementById("accept-invite-btn");
       const inviteContent = document.getElementById("invite-content");
@@ -633,7 +641,6 @@
 
       openBtn.addEventListener("click", openModal);
       closeIconBtn.addEventListener("click", closeModal);
-      closeBtn.addEventListener("click", closeModal);
       doneCloseBtn.addEventListener("click", closeModal);
       acceptBtn.addEventListener("click", () => {
         inviteContent.classList.add("is-hidden");
