@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Invitation for Christine Kiage — December 25</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-snow: #fdf8f5;
+      --bg-blush: #f7e6e8;
+      --crimson: #b31b2c;
+      --crimson-dark: #7d111e;
+      --crimson-soft: rgba(179, 27, 44, 0.1);
+      --pine: #1b4d3e;
+      --gold: #c9973e;
+      --ink: #2b181b;
+      --ink-muted: #614448;
+      --border-light: rgba(179, 27, 44, 0.18);
+
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(179, 27, 44, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(27, 77, 62, 0.1) 0%, transparent 45%),
+        linear-gradient(165deg, #fffdfb 0%, #fbf0f1 55%, #f5e2e5 100%);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Delicate Festive Fairy Lights Across Top */
+    .fairy-lights {
+      position: fixed;
+      top: -6px;
+      left: -4%;
+      width: 108%;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .fairy-lights::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(179, 27, 44, 0.25);
+    }
+
+    .bulb {
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 6px;
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(3n+1) {
+      background: #e8b554;
+      box-shadow: 0 0 12px 3px rgba(232, 181, 84, 0.55);
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(3n+2) {
+      background: #cf2a3c;
+      box-shadow: 0 0 12px 3px rgba(207, 42, 60, 0.45);
+      animation-delay: 0.9s;
+    }
+    .bulb:nth-child(3n) {
+      background: #2f7d64;
+      box-shadow: 0 0 12px 3px rgba(47, 125, 100, 0.4);
+      animation-delay: 1.7s;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.55; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(2px); }
+    }
+
+    /* Multi-layer Parallax Bokeh */
+    .parallax-layer {
+      position: fixed;
+      inset: -24px;
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.25s var(--ease-out);
+      background:
+        radial-gradient(circle at 14% 25%, rgba(201, 151, 62, 0.14) 0, transparent 110px),
+        radial-gradient(circle at 85% 22%, rgba(179, 27, 44, 0.11) 0, transparent 120px),
+        radial-gradient(circle at 78% 82%, rgba(27, 77, 62, 0.09) 0, transparent 130px);
+    }
+
+    /* Gentle Soft-Tinted Snowfall Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle Pine & Snow Horizon */
+    .tree-horizon {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        repeating-conic-gradient(
+          from -18deg at 50% 100%,
+          rgba(27, 77, 62, 0.14) 0deg 18deg,
+          transparent 18deg 36deg
+        ) bottom / 78px 88px no-repeat;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+    }
+
+    /* =========================================
+       HERO LANDING VIEW
+       ========================================= */
+    .hero {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 720px;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .wreath-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--crimson);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(179, 27, 44, 0.08);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .hero-teaser {
+      max-width: 460px;
+      font-size: clamp(0.98rem, 2.5vw, 1.1rem);
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* Light Countdown Cards */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 0.65rem;
+      width: 100%;
+      max-width: 390px;
+      margin-top: 0.25rem;
+    }
+
+    .count-box {
+      padding: 0.72rem 0.4rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(179, 27, 44, 0.07);
+    }
+
+    .count-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--crimson);
+    }
+
+    .count-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* Centerpiece Click Me Button */
+    .invite-btn {
+      margin-top: 0.75rem;
+      padding: 1.05rem 2.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--crimson-dark);
+      background: linear-gradient(135deg, #c92638 0%, #991322 100%);
+      color: #fffaf8;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 12px 28px rgba(179, 27, 44, 0.3),
+        0 4px 12px rgba(179, 27, 44, 0.18);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .invite-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 16px 34px rgba(179, 27, 44, 0.38),
+        0 6px 16px rgba(179, 27, 44, 0.22);
+    }
+
+    .invite-btn:focus-visible,
+    .modal-btn:focus-visible,
+    .modal-close-icon:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 4px;
+    }
+
+    /* =========================================
+       POP-UP MODAL WITH LIGHT / RED GRADIENT
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      background: rgba(58, 18, 24, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-out), visibility 0.35s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 2.5rem 1.9rem 2.15rem;
+      background: linear-gradient(155deg, #fffdfb 0%, #fdebec 48%, #f3c4ca 78%, #d64e5d 100%);
+      border: 1.5px solid rgba(179, 27, 44, 0.28);
+      box-shadow: 0 28px 68px rgba(84, 16, 26, 0.28);
+      text-align: center;
+      transform: translateY(20px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-out), opacity 0.35s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-close-icon {
+      position: absolute;
+      top: 0.95rem;
+      right: 0.95rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(179, 27, 44, 0.28);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--crimson);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close-icon:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .modal-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.15rem;
+      line-height: 1.12;
+    }
+
+    .modal-title span {
+      color: var(--crimson);
+      font-style: italic;
+    }
+
+    .letter-box {
+      text-align: left;
+      padding: 1.4rem 1.45rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(179, 27, 44, 0.16);
+      box-shadow: 0 8px 24px rgba(125, 17, 30, 0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .letter-line {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.4vw, 1.42rem);
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .letter-signoff {
+      margin-top: 0.85rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .details-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.45rem;
+      text-align: left;
+    }
+
+    .detail-chip {
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(179, 27, 44, 0.18);
+    }
+
+    .detail-chip small {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.15rem;
+    }
+
+    .detail-chip span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background 0.2s var(--ease-out);
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .modal-btn--primary {
+      background: linear-gradient(135deg, #c92638 0%, #991322 100%);
+      color: #fffaf8;
+      border: 1px solid var(--crimson-dark);
+      box-shadow: 0 8px 20px rgba(153, 19, 34, 0.28);
+    }
+
+    .modal-btn--secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border: 1px solid rgba(179, 27, 44, 0.3);
+    }
+
+    .invite-content.is-hidden { display: none; }
+    .confirmation-state { display: none; padding: 1rem 0; }
+    .confirmation-state.is-visible { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb, .parallax-layer { animation: none; transition: none; }
+      #snow-canvas { display: none; }
+    }
+
+    @media (max-width: 460px) {
+      .details-strip { grid-template-columns: 1fr; }
+      .modal-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Festive Fairy Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <!-- Soft Parallax Bokeh Layer -->
+  <div class="parallax-layer" data-depth="0.015" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="tree-horizon" aria-hidden="true"></div>
+
+  <!-- Landing Hero -->
+  <main class="hero">
+    <div class="wreath-pill">Merry Christmas &bull; December 25</div>
+
+    <h1 class="hero-title">
+      A Special <em>Christmas</em><br />
+      Invitation
+    </h1>
+
+    <p class="hero-teaser">
+      Holiday cheer, warm company, and a special place waiting for you, Christine. Finya, finya hio kitu ya red hapo chini omubebi 😂😂🤣
+    </p>
+
+    <div class="countdown" aria-label="Countdown to December 25">
+      <div class="count-box"><span id="cd-days" class="count-num">00</span><span class="count-label">Days</span></div>
+      <div class="count-box"><span id="cd-hours" class="count-num">00</span><span class="count-label">Hours</span></div>
+      <div class="count-box"><span id="cd-mins" class="count-num">00</span><span class="count-label">Mins</span></div>
+      <div class="count-box"><span id="cd-secs" class="count-num">00</span><span class="count-label">Secs</span></div>
+    </div>
+
+    <button
+      id="open-invite-btn"
+      class="invite-btn"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="invite-modal"
+      aria-expanded="false"
+    >
+      Click Me
+    </button>
+  </main>
+
+  <!-- Pop-Up Invitation Modal (Light / Red Gradient) -->
+  <div
+    id="invite-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card" role="document">
+      <button id="close-icon-btn" class="modal-close-icon" type="button" aria-label="Close invitation">&times;</button>
+
+      <div id="invite-content" class="invite-content">
+        <p class="modal-eyebrow">Christmas Day Invite</p>
+        <h2 id="modal-title" class="modal-title">Dear <span>Christine Kiage</span></h2>
+
+        <div class="letter-box">
+          <p class="letter-line">Hey baby, I'd write a whole book on how much i love you.</p>
+          <p class="letter-line">I'd write a book on how much it pained.</p>
+          <p class="letter-line">I'd write a book on how much i wished to spend every minute with you.</p>
+          <p class="letter-line">But this is'nt the time.</p>
+          <p class="letter-line">This Christmas, I want to invite you and introduce you to my family.</p>
+          <p class="letter-line">I'd love to spend it with you.</p>
+          <p class="letter-signoff">Love!</p>
+        </div>
+
+        <div class="details-strip">
+          <div class="detail-chip">
+            <small>Date &amp; Time</small>
+            <span>December 25, 10:00 AM</span>
+          </div>
+          <div class="detail-chip">
+            <small>Location</small>
+            <span>Stawi Apartments</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="accept-invite-btn" class="modal-btn modal-btn--primary" type="button">Accept Invite</button>
+          <button id="close-modal-btn" class="modal-btn modal-btn--secondary" type="button">Close</button>
+        </div>
+      </div>
+
+      <div id="confirmation-state" class="confirmation-state" aria-live="polite">
+        <p class="modal-eyebrow">RSVP Confirmed</p>
+        <h2 class="modal-title">See You, <span>Christine</span>!</h2>
+        <p class="letter-line" style="text-align:center; margin-bottom:1.35rem;">
+          My family and I can’t wait to welcome you at Stawi Apartments on December 25 at 10:00 AM.
+        </p>
+        <div class="modal-actions">
+          <button id="done-close-btn" class="modal-btn modal-btn--secondary" type="button">Back to Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Countdown to December 25 at 10:00 AM
+      function updateCountdown() {
+        const now = new Date();
+        let targetYear = now.getFullYear();
+        let target = new Date(targetYear, 11, 25, 10, 0, 0);
+        if (now > target) {
+          target = new Date(targetYear + 1, 11, 25, 10, 0, 0);
+        }
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Modal controls
+      const openBtn = document.getElementById("open-invite-btn");
+      const modal = document.getElementById("invite-modal");
+      const closeIconBtn = document.getElementById("close-icon-btn");
+      const closeBtn = document.getElementById("close-modal-btn");
+      const doneCloseBtn = document.getElementById("done-close-btn");
+      const acceptBtn = document.getElementById("accept-invite-btn");
+      const inviteContent = document.getElementById("invite-content");
+      const confirmationState = document.getElementById("confirmation-state");
+
+      let lastFocused = null;
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => closeIconBtn.focus(), 50);
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeIconBtn.addEventListener("click", closeModal);
+      closeBtn.addEventListener("click", closeModal);
+      doneCloseBtn.addEventListener("click", closeModal);
+      acceptBtn.addEventListener("click", () => {
+        inviteContent.classList.add("is-hidden");
+        confirmationState.classList.add("is-visible");
+        doneCloseBtn.focus();
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+
+      // Soft Parallax & Snowfall (tinted faintly crimson/white so it shows on a light background)
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const layer = document.querySelector(".parallax-layer");
+
+      if (!reducedMotion && layer) {
+        window.addEventListener("mousemove", (e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 2;
+          const y = (e.clientY / window.innerHeight - 0.5) * 2;
+          const depth = Number(layer.dataset.depth || 0.015);
+          layer.style.transform = `translate3d(${(-x * depth * 400).toFixed(1)}px, ${(-y * depth * 260).toFixed(1)}px, 0)`;
+        });
+      }
+
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      if (!reducedMotion && ctx) {
+        let w = 0, h = 0, flakes = [];
+        const resize = () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = Math.min(70, Math.floor((w * h) / 20000));
+          flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2.4 + 0.9,
+            sy: Math.random() * 0.6 + 0.22,
+            dx: (Math.random() - 0.5) * 0.35,
+            a: Math.random() * 0.35 + 0.2,
+          }));
+        };
+        const tick = () => {
+          ctx.clearRect(0, 0, w, h);
+          for (const f of flakes) {
+            f.y += f.sy;
+            f.x += f.dx;
+            if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+            if (f.x > w + 6) f.x = -6;
+            if (f.x < -6) f.x = w + 6;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(179, 27, 44, ${f.a * 0.35})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        };
+        resize();
+        tick();
+        window.addEventListener("resize", resize);
+      }
+    })();
+  </script>
+</body>
+</html>
